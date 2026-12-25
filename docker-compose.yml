@@ -10,5 +10,15 @@ services:
       POSTGRES_PASSWORD: password
     volumes:
       - db-data:/var/lib/postgresql
+  api:
+    build:
+      context: ./backend/
+      dockerfile: Dockerfile.dev
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    volumes:
+      - ./backend/:/app
+    ports:
+      - "3000:3000"
+
 volumes:
   db-data:
