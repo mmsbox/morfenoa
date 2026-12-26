@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:18
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db-data:/var/lib/postgresql
+  api:
+    build:
+      context: ./backend/
+      dockerfile: Dockerfile.dev
+    depends_on:
+      db:
+        condition: service_healthy
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    volumes:
+      - ./backend/:/app
+    ports:
+      - "3000:3000"
+  web:
+    build:
+      context: ./frontend/
+      dockerfile: Dockerfile.dev
+    command: npm run dev -- --host
+    volumes:
+      - ./frontend/:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+
+volumes:
+  db-data:
