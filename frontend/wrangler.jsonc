@@ -4,8 +4,8 @@
   "routes": [
     {
       "pattern": "wonderjar.link",
-      "custom_domain": true
-    }
+      "custom_domain": true,
+    },
   ],
   "workers_dev": false,
   "assets": {
