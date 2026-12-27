@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_114358) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_115230) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -30,6 +30,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_114358) do
     t.datetime "updated_at", null: false
     t.index ["quiz_id", "step"], name: "index_hints_on_quiz_id_and_step", unique: true
     t.index ["quiz_id"], name: "index_hints_on_quiz_id"
+  end
+
+  create_table "quiz_sources", force: :cascade do |t|
+    t.bigint "quiz_id", null: false
+    t.bigint "source_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["quiz_id", "source_id"], name: "index_quiz_sources_on_quiz_id_and_source_id", unique: true
+    t.index ["quiz_id"], name: "index_quiz_sources_on_quiz_id"
+    t.index ["source_id"], name: "index_quiz_sources_on_source_id"
   end
 
   create_table "quiz_subjects", force: :cascade do |t|
@@ -68,6 +78,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_114358) do
   end
 
   add_foreign_key "hints", "quizzes"
+  add_foreign_key "quiz_sources", "quizzes"
+  add_foreign_key "quiz_sources", "sources"
   add_foreign_key "quiz_subjects", "quizzes"
   add_foreign_key "quiz_subjects", "subjects"
   add_foreign_key "quizzes", "admins"
