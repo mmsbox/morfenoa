@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Header from "./components/Header";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 function App() {
@@ -12,11 +13,14 @@ function App() {
   }, []);
 
   return (
-    <main>
-      <h1>卒制 制作途中</h1>
-      <p>只今準備中</p>
-      <p>APIからの返事：{message}</p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <h1>卒制 制作途中</h1>
+        <p>只今準備中</p>
+        <p>APIからの返事：{message}</p>
+      </main>
+    </>
   );
 }
 export default App;
