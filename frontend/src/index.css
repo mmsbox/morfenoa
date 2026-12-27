@@ -56,3 +56,14 @@ input,
 textarea {
   font: inherit;
 }
+
+/* 中身が短いページでも、フッターを一番下に置く */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+main {
+  flex: 1;
+}
