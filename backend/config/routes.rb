@@ -3,6 +3,8 @@ Rails.application.routes.draw do
 
   namespace :api do
     get "health", to: "health#show"
-    resources :quizzes, only: [ :show ]
+    resources :quizzes, only: [ :show ] do
+      get :featured, on: :collection
+    end
   end
 end
