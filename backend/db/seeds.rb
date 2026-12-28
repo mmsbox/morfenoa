@@ -13,4 +13,10 @@ quizzes.each do |data|
     subject = Subject.find_or_create_by!(name: name)
     quiz.quiz_subjects.find_or_create_by!(subject: subject, position: position)
   end
+
+    data["hints"].each.with_index(1) do |text, number|
+    quiz.hints.find_or_create_by!(step: number) do |r|
+      r.content = text
+    end
+  end
 end
