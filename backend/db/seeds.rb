@@ -19,4 +19,10 @@ quizzes.each do |data|
       r.content = text
     end
   end
+    data["sources"].each do |item|
+    source = Source.find_or_create_by!(title: item["title"]) do |s|
+      s.url = item["url"]
+    end
+    quiz.quiz_sources.find_or_create_by!(source: source)
+  end
 end
