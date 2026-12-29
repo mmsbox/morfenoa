@@ -9,6 +9,10 @@ class Api::QuizzesController < ApplicationController
     render json: quiz_json(quiz)
   end
 
+  def random
+    quiz = Quiz.order("RANDOM()").first!
+    render json: quiz_json(quiz)
+  end
 
   private
 
