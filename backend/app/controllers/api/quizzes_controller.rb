@@ -1,0 +1,28 @@
+class Api::QuizzesController < ApplicationController
+  def show
+    quiz = Quiz.find(params.expect(:id))
+    render json: quiz_json(quiz)
+  end
+
+  def featured
+    quiz = Quiz.find_by!(featured: true)
+    render json: quiz_json(quiz)
+  end
+
+  def random
+    quiz = Quiz.order("RANDOM()").first!
+    render json: quiz_json(quiz)
+  end
+
+  private
+
+  def quiz_json(quiz)
+    {
+      id: quiz.id,
+      title: quiz.title,
+      subjects: quiz.quiz_subjects.includes(:subject).map { |qs|
+        { name: qs.subject.name, image_url: qs.subject.image_url, position: qs.position }
+      }
+    }
+  end
+end
