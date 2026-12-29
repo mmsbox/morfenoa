@@ -14,6 +14,14 @@ class Api::QuizzesController < ApplicationController
     render json: quiz_json(quiz)
   end
 
+  def answer
+    quiz = Quiz.find(params.expect(:id))
+    render json: {
+      explanation: quiz.explanation,
+      sources: quiz.sources.map { |source| { title: source.title, url: source.url } }
+    }
+  end
+
   private
 
   def quiz_json(quiz)

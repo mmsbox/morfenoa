@@ -7,6 +7,10 @@ Rails.application.routes.draw do
       get :featured, on: :collection
 
       get :random, on: :collection
+
+      resources :hints, only: [ :show ], param: :step
+
+      get :answer, on: :member
     end
   end
 end
