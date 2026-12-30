@@ -1,16 +1,11 @@
-import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Footer from "./components/Footer";
+import Layout from "./components/Layout";
 
 function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-      </main>
-      <Footer />
-    </>
+    <Layout>
+      <Hero />
+    </Layout>
   );
 }
 export default App;
