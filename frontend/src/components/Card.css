@@ -1,0 +1,14 @@
+/* TOPページのお題と同じ、ガラスの枠 */
+.card {
+  padding: var(--space-4);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radius-card);
+  background: rgb(188 202 240 / 0.4);
+  box-shadow: 0 16px 40px rgb(10 43 214 / 0.12);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-5);
+  }
+}

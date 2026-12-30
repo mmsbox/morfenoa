@@ -1,0 +1,35 @@
+.icon-button {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.icon-button .wonder-icon {
+  width: min(var(--icon-size), 90%);
+  height: auto;
+}
+
+.icon-button:is(:hover, :focus-visible, .wj-play) {
+  background: #ffffffa6;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #275cfc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 550px) {
+  .icon-button {
+    font-size: 12px;
+  }
+}
