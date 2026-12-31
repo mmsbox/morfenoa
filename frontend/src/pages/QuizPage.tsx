@@ -55,7 +55,9 @@ function QuizPage() {
       {hints.map((hint) => (
         <p key={hint.step}>{hint.content}</p>
       ))}
-      <Button label="ヒントを開く" variant="main" onClick={openHint} />
+      {hints.length < 3 && (
+        <Button label="ヒントを開く" variant="main" onClick={openHint} />
+      )}
     </>
   );
 }
