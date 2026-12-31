@@ -20,10 +20,15 @@ function QuizPage() {
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [hints, setHints] = useState<Hint[]>([]);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     async function loadQuiz() {
       const response = await fetch(`${API_URL}/api/quizzes/${params.id}`);
+      if (!response.ok) {
+        setNotFound(true);
+        return;
+      }
       const quiz = await response.json();
       setTitle(quiz.title);
       setSubjects(quiz.subjects);
@@ -38,6 +43,10 @@ function QuizPage() {
     );
     const hint = await response.json();
     setHints([...hints, hint]);
+  }
+
+  if (notFound) {
+    return <p>クイズが見つかりませんでした</p>;
   }
 
   return (
