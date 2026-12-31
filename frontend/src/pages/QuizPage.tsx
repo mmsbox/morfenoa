@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
@@ -58,6 +58,7 @@ function QuizPage() {
       {hints.length < 3 && (
         <Button label="ヒントを開く" variant="main" onClick={openHint} />
       )}
+      <Link to={`/quizzes/${params.id}/answer`}>答えを見る</Link>
     </>
   );
 }
