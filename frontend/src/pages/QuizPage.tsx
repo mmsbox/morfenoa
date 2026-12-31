@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 import Button from "../components/Button";
+import WonderIcon from "../components/icons/WonderIcon";
 
 import "./QuizPage.css";
 
@@ -68,6 +69,7 @@ function QuizPage() {
         </div>
       </div>
       <div className="quiz-side">
+        {hints.length === 0 && <WonderIcon name="hint" size={88} />}
         {hints.map((hint) => (
           <div className="quiz-hint" key={hint.step}>
             <p className="quiz-hint-label">Hint {hint.step}</p>
