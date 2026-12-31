@@ -2,9 +2,16 @@ import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
+import Button from "../components/Button";
+
 type Subject = {
   name: string;
   image_url: string | null;
+};
+
+type Hint = {
+  step: number;
+  content: string;
 };
 
 function QuizPage() {
@@ -12,6 +19,7 @@ function QuizPage() {
   const [title, setTitle] = useState("読み込み中...");
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [hints, setHints] = useState<Hint[]>([]);
 
   useEffect(() => {
     async function loadQuiz() {
@@ -23,6 +31,15 @@ function QuizPage() {
 
     loadQuiz();
   }, [params.id]);
+
+  async function openHint() {
+    const response = await fetch(
+      `${API_URL}/api/quizzes/${params.id}/hints/${hints.length + 1}`,
+    );
+    const hint = await response.json();
+    setHints([...hints, hint]);
+  }
+
   return (
     <>
       <h1>
@@ -35,6 +52,10 @@ function QuizPage() {
           <p>{subject.name}</p>
         </div>
       ))}
+      {hints.map((hint) => (
+        <p key={hint.step}>{hint.content}</p>
+      ))}
+      <Button label="ヒントを開く" variant="main" onClick={openHint} />
     </>
   );
 }
