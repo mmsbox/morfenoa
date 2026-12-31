@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 function QuizPage() {
   const params = useParams();
@@ -7,9 +8,7 @@ function QuizPage() {
 
   useEffect(() => {
     async function loadQuiz() {
-      const response = await fetch(
-        `http://localhost:3000/api/quizzes/${params.id}`,
-      );
+      const response = await fetch(`${API_URL}/api/quizzes/${params.id}`);
       const quiz = await response.json();
       setTitle(quiz.title);
     }
