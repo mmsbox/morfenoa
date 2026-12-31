@@ -30,7 +30,10 @@ function QuizPage() {
       </h1>
 
       {subjects.map((subject) => (
-        <p key={subject.name}>{subject.name}</p>
+        <div key={subject.name}>
+          {subject.image_url && <img src={subject.image_url} alt="" />}
+          <p>{subject.name}</p>
+        </div>
       ))}
     </>
   );
