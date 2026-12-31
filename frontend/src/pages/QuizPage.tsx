@@ -4,6 +4,8 @@ const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 import Button from "../components/Button";
 
+import "./QuizPage.css";
+
 type Subject = {
   name: string;
 };
@@ -15,7 +17,6 @@ type Hint = {
 
 function QuizPage() {
   const params = useParams();
-  const [title, setTitle] = useState("読み込み中...");
 
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [hints, setHints] = useState<Hint[]>([]);
@@ -29,7 +30,6 @@ function QuizPage() {
         return;
       }
       const quiz = await response.json();
-      setTitle(quiz.title);
       setSubjects(quiz.subjects);
     }
 
@@ -49,24 +49,38 @@ function QuizPage() {
   }
 
   return (
-    <>
-      <h1>
-        クイズ {params.id}番 {title}
-      </h1>
+    <section className="quiz">
+      <div>
+        <h1 className="quiz-question">この2つのつながりは？</h1>
 
-      {subjects.map((subject) => (
-        <div key={subject.name}>
-          <p>{subject.name}</p>
+        <div className="quiz-subjects">
+          {subjects.map((subject) => (
+            <div className="quiz-subject" key={subject.name}>
+              <p>{subject.name}</p>
+            </div>
+          ))}
         </div>
-      ))}
-      {hints.map((hint) => (
-        <p key={hint.step}>{hint.content}</p>
-      ))}
-      {hints.length < 3 && (
-        <Button label="ヒントを開く" variant="main" onClick={openHint} />
-      )}
-      <Link to={`/quizzes/${params.id}/answer`}>答えを見る</Link>
-    </>
+      </div>
+      <div className="quiz-side">
+        {hints.map((hint) => (
+          <div className="quiz-hint" key={hint.step}>
+            <p className="quiz-hint-label">Hint {hint.step}</p>
+            <p>{hint.content}</p>
+          </div>
+        ))}
+        <div className="quiz-actions">
+          {hints.length < 3 && (
+            <Button label="ヒントを開く" variant="main" onClick={openHint} />
+          )}
+          <Link
+            to={`/quizzes/${params.id}/answer`}
+            className="button button-sub"
+          >
+            答えを見る
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
 

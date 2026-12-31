@@ -1,0 +1,150 @@
+/* クイズページ。スマホは縦に1列、PCは左に題材・右にヒント */
+.quiz {
+  display: grid;
+  gap: 12px;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: var(--space-1) var(--space-3) var(--space-3);
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+/* 題材と、うしろの淡い光（ガラス玉の部品ができたら、光は置きかえる） */
+.quiz-subjects {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 236px;
+  text-align: center;
+}
+
+.quiz-subjects::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd3e6, #cfc6fb 45%, #a9bcff 85%);
+  opacity: 0.85;
+  filter: blur(34px);
+}
+
+.quiz-subject p {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+}
+
+/* 2つ目の題材の上に × を出す。読み上げはしない */
+.quiz-subject + .quiz-subject::before {
+  content: "×";
+  content: "×" / "";
+  display: block;
+  line-height: 1.4;
+}
+
+/* アイコン・ヒント・ボタン */
+.quiz-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ヒント：薄いすりガラスのカード */
+.quiz-hint {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2) var(--space-3) 10px;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  border-radius: 20px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.55),
+    rgb(255 255 255 / 0.28)
+  );
+  box-shadow: 0 4px 14px rgb(10 43 214 / 0.06);
+  animation: quiz-hint-in 0.6s both;
+}
+
+.quiz-hint p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.quiz-hint .quiz-hint-label {
+  color: var(--color-main);
+  font-family: var(--font-hand);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+@keyframes quiz-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* 「ヒントを開く」と「答えを見る」を、同じ大きさにそろえる */
+.quiz-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-actions .button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 256px;
+  height: 56px;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .quiz {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 500px;
+    padding: var(--space-4);
+  }
+
+  .quiz-subjects {
+    min-height: 352px;
+  }
+
+  .quiz-subjects::before {
+    width: 320px;
+    height: 320px;
+  }
+
+  .quiz-subject p {
+    font-size: var(--text-2xl);
+  }
+
+  .quiz-side {
+    gap: var(--space-4);
+  }
+
+  .quiz-hint {
+    padding: 12px var(--space-4) 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-hint {
+    animation: none;
+  }
+}
