@@ -7,13 +7,15 @@ function QuizPage() {
 
   useEffect(() => {
     async function loadQuiz() {
-      const response = await fetch("http://localhost:3000/api/quizzes/12");
+      const response = await fetch(
+        `http://localhost:3000/api/quizzes/${params.id}`,
+      );
       const quiz = await response.json();
       setTitle(quiz.title);
     }
 
     loadQuiz();
-  }, []);
+  }, [params.id]);
   return (
     <h1>
       クイズ {params.id}番 {title}
