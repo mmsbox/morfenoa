@@ -29,7 +29,7 @@ class Api::QuizzesController < ApplicationController
       id: quiz.id,
       title: quiz.title,
       subjects: quiz.quiz_subjects.includes(:subject).map { |qs|
-        { name: qs.subject.name, image_url: qs.subject.image_url, position: qs.position }
+        { name: qs.subject.name, position: qs.position }
       }
     }
   end

@@ -6,7 +6,6 @@ import Button from "../components/Button";
 
 type Subject = {
   name: string;
-  image_url: string | null;
 };
 
 type Hint = {
@@ -57,7 +56,6 @@ function QuizPage() {
 
       {subjects.map((subject) => (
         <div key={subject.name}>
-          {subject.image_url && <img src={subject.image_url} alt="" />}
           <p>{subject.name}</p>
         </div>
       ))}
