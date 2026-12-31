@@ -15,6 +15,12 @@ type Hint = {
   content: string;
 };
 
+const hintLabels = [
+  "ヒントを開く",
+  "もう1つヒントを開く",
+  "最後のヒントを開く",
+];
+
 function QuizPage() {
   const params = useParams();
 
@@ -70,11 +76,17 @@ function QuizPage() {
         ))}
         <div className="quiz-actions">
           {hints.length < 3 && (
-            <Button label="ヒントを開く" variant="main" onClick={openHint} />
+            <Button
+              label={hintLabels[hints.length]}
+              variant="main"
+              onClick={openHint}
+            />
           )}
           <Link
             to={`/quizzes/${params.id}/answer`}
-            className="button button-sub"
+            className={
+              hints.length < 3 ? "button button-sub" : "button button-main"
+            }
           >
             答えを見る
           </Link>
