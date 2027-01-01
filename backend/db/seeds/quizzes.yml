@@ -1,4 +1,5 @@
 - title: 蛾の目とスマートフォン
+  headline: 蛾の目に学んだ、光の反射を抑える技術。
   explanation: 直した解説
   featured: true
   subjects:
@@ -12,6 +13,7 @@
     - title: 仮の出典
       url: https://example.com
 - title: じゃがいもとカラー写真
+  headline: 写真に色をつけたのは、じゃがいもだった。
   explanation: 20世紀初めに発売されたカラー写真「オートクローム」は、赤・緑・青系の色をつけた、じゃがいものデンプンの粒をガラス板に敷きつめて色を写していた。
   subjects:
     - じゃがいも

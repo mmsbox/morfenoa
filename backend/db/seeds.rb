@@ -6,7 +6,7 @@ quizzes = YAML.load_file(Rails.root.join("db/seeds/quizzes.yml"))
 
 quizzes.each do |data|
   quiz = admin.quizzes.find_or_initialize_by(title: data["title"])
-  quiz.update!(explanation: data["explanation"], featured: data["featured"] || false)
+  quiz.update!(explanation: data["explanation"], headline: data["headline"], featured: data["featured"] || false)
 
   data["subjects"].each.with_index(1) do |name, position|
     subject = Subject.find_or_create_by!(name: name)

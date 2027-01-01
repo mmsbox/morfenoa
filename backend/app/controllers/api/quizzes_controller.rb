@@ -18,6 +18,7 @@ class Api::QuizzesController < ApplicationController
     quiz = Quiz.find(params.expect(:id))
     render json: {
       explanation: quiz.explanation,
+      headline: quiz.headline,
       sources: quiz.sources.map { |source| { title: source.title, url: source.url } }
     }
   end

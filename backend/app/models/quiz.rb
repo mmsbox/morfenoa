@@ -7,5 +7,5 @@ class Quiz < ApplicationRecord
   has_many :quiz_sources, dependent: :destroy
   has_many :sources, through: :quiz_sources
 
-  validates :title, :explanation, presence: true
+  validates :title, :explanation, :headline, presence: true
 end
