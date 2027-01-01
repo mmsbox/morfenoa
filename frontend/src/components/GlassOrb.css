@@ -182,7 +182,96 @@
   opacity: 0.42;
 }
 
+/* 題材と、うしろのガラス玉（クイズページと解説ページで使う）。ヒントを開くほど、玉も文字も少し小さくなる */
+.quiz-subjects {
+  --orb-size: 220px;
+  --name-size: var(--text-xl);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--orb-size) + 16px);
+  text-align: center;
+  transition: height 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.quiz-subjects:has(.glass-orb-1) {
+  --orb-size: 196px;
+  --name-size: 25px;
+}
+
+.quiz-subjects:has(.glass-orb-2) {
+  --orb-size: 172px;
+  --name-size: 20px;
+}
+
+.quiz-subjects:has(.glass-orb-3) {
+  --orb-size: 160px;
+  --name-size: 19px;
+}
+
+.quiz-subjects:has(.glass-orb-4) {
+  --orb-size: 230px;
+  --name-size: 27px;
+}
+
+.quiz-subject p {
+  margin: 0;
+  font-size: var(--name-size);
+  font-weight: 500;
+  line-height: var(--leading-heading);
+  word-break: keep-all;
+  transition: font-size 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* 輪郭が出たら、文字が玉のふちに当たらないようにする */
+.quiz-subjects:has(.glass-orb-2, .glass-orb-3, .glass-orb-4) .quiz-subject p {
+  max-width: calc(var(--orb-size) * 0.84);
+}
+
+/* 2つ目の題材の上に × を出す。読み上げはしない */
+.quiz-subject + .quiz-subject::before {
+  content: "×";
+  content: "×" / "";
+  display: block;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .quiz-subjects {
+    --orb-size: 320px;
+    --name-size: var(--text-2xl);
+
+    height: 352px;
+  }
+
+  .quiz-subjects:has(.glass-orb-1) {
+    --orb-size: 300px;
+    --name-size: 38px;
+  }
+
+  .quiz-subjects:has(.glass-orb-2) {
+    --orb-size: 280px;
+    --name-size: 33px;
+  }
+
+  .quiz-subjects:has(.glass-orb-3) {
+    --orb-size: 260px;
+    --name-size: 31px;
+  }
+
+  .quiz-subjects:has(.glass-orb-4) {
+    --orb-size: 320px;
+    --name-size: 38px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .quiz-subjects,
+  .quiz-subject p,
   .glass-orb,
   .glass-orb::before,
   .glass-orb::after {

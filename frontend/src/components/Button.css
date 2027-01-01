@@ -69,6 +69,23 @@
   background: rgb(255 255 255 / 0.5);
 }
 
+/* 縦に並べるボタンを、同じ大きさにそろえる */
+.quiz-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-actions .button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 256px;
+  height: 56px;
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
