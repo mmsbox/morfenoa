@@ -62,6 +62,27 @@ textarea {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: linear-gradient(
+    178deg,
+    #dbe8fb 0%,
+    #e6eef8 42%,
+    #f3f1ee 74%,
+    #fdf5e3 100%
+  );
+}
+
+/* 背景に重ねる、細かい粒子ノイズ */
+#root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .5 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  pointer-events: none;
 }
 
 main {
