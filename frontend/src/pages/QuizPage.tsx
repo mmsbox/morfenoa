@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 import Button from "../components/Button";
+import GlassOrb from "../components/GlassOrb";
 import WonderIcon from "../components/icons/WonderIcon";
 
 import "./QuizPage.css";
@@ -65,6 +66,7 @@ function QuizPage() {
         <h1 className="quiz-question">この2つのつながりは？</h1>
 
         <div className="quiz-subjects">
+          <GlassOrb stage={hints.length} quizId={Number(params.id)} />
           {subjects.map((subject) => (
             <div className="quiz-subject" key={subject.name}>
               <p>{subject.name}</p>
