@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
@@ -18,6 +18,7 @@ type Subject = {
 
 function AnswerPage() {
   const params = useParams();
+  const navigate = useNavigate();
   const [headline, setHeadline] = useState("");
   const [sources, setSources] = useState<Source[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -48,6 +49,14 @@ function AnswerPage() {
 
     loadAnswer();
   }, [params.id]);
+
+  async function openNextQuiz() {
+    const response = await fetch(
+      `${API_URL}/api/quizzes/random?exclude=${params.id}`,
+    );
+    const quiz = await response.json();
+    navigate(`/quizzes/${quiz.id}`);
+  }
 
   if (notFound) {
     return <p>クイズが見つかりませんでした</p>;
@@ -82,7 +91,7 @@ function AnswerPage() {
 
         <div className="quiz-actions">
           <Button label="図鑑にしまう" variant="main" onClick={() => {}} />
-          <Button label="次のクイズへ" variant="sub" onClick={() => {}} />
+          <Button label="次のクイズへ" variant="sub" onClick={openNextQuiz} />
         </div>
       </div>
     </article>
