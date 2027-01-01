@@ -13,35 +13,49 @@
   text-align: center;
 }
 
-/* 題材と、うしろの淡い光（ガラス玉の部品ができたら、光は置きかえる） */
+/* 題材と、うしろのガラス玉。ヒントを開くほど、玉も文字も少し小さくなる */
 .quiz-subjects {
+  --orb-size: 220px;
+  --name-size: var(--text-xl);
+
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 236px;
+  height: calc(var(--orb-size) + 16px);
   text-align: center;
+  transition: height 0.7s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-.quiz-subjects::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffd3e6, #cfc6fb 45%, #a9bcff 85%);
-  opacity: 0.85;
-  filter: blur(34px);
+.quiz-subjects:has(.glass-orb-1) {
+  --orb-size: 196px;
+  --name-size: 25px;
+}
+
+.quiz-subjects:has(.glass-orb-2) {
+  --orb-size: 172px;
+  --name-size: 20px;
+}
+
+.quiz-subjects:has(.glass-orb-3) {
+  --orb-size: 160px;
+  --name-size: 19px;
 }
 
 .quiz-subject p {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: var(--name-size);
   font-weight: 500;
   line-height: var(--leading-heading);
+  word-break: keep-all;
+  transition: font-size 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* 輪郭が出たら、文字が玉のふちに当たらないようにする */
+.quiz-subjects:has(.glass-orb-2, .glass-orb-3) .quiz-subject p {
+  max-width: calc(var(--orb-size) * 0.84);
 }
 
 /* 2つ目の題材の上に × を出す。読み上げはしない */
@@ -122,16 +136,25 @@
   }
 
   .quiz-subjects {
-    min-height: 352px;
+    --orb-size: 320px;
+    --name-size: var(--text-2xl);
+
+    height: 352px;
   }
 
-  .quiz-subjects::before {
-    width: 320px;
-    height: 320px;
+  .quiz-subjects:has(.glass-orb-1) {
+    --orb-size: 300px;
+    --name-size: 38px;
   }
 
-  .quiz-subject p {
-    font-size: var(--text-2xl);
+  .quiz-subjects:has(.glass-orb-2) {
+    --orb-size: 280px;
+    --name-size: 33px;
+  }
+
+  .quiz-subjects:has(.glass-orb-3) {
+    --orb-size: 260px;
+    --name-size: 31px;
   }
 
   .quiz-side {
@@ -146,5 +169,10 @@
 @media (prefers-reduced-motion: reduce) {
   .quiz-hint {
     animation: none;
+  }
+
+  .quiz-subjects,
+  .quiz-subject p {
+    transition: none;
   }
 }

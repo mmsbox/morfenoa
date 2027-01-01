@@ -1,0 +1,84 @@
+/* ガラス玉。.glass-orb-0〜3 は、開いたヒントの数。大きさは、置く側が --orb-size で決める */
+.glass-orb {
+  --orb-light: #ffbfdc;
+  --orb-main: #8ea6ff;
+  --orb-edge: #4259cf;
+
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: var(--orb-size, 220px);
+  height: var(--orb-size, 220px);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.7s cubic-bezier(0.3, 0, 0.2, 1),
+    height 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* 中の光（::before）と、白い輪郭（::after） */
+.glass-orb::before,
+.glass-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  transition:
+    filter 0.7s,
+    opacity 0.7s;
+}
+
+.glass-orb::before {
+  background: linear-gradient(145deg, var(--orb-light), var(--orb-main) 85%);
+  opacity: 0.7;
+  filter: blur(34px);
+}
+
+.glass-orb::after {
+  border: 1.5px solid rgb(255 255 255 / 0.95);
+  background: radial-gradient(
+    circle,
+    rgb(255 255 255 / 0.35) 30%,
+    transparent 70%
+  );
+  box-shadow:
+    inset 9px 9px 16px -6px rgb(255 255 255 / 0.95),
+    inset -10px -10px 20px -8px
+      color-mix(in srgb, var(--orb-edge) 45%, transparent),
+    0 12px 26px color-mix(in srgb, var(--orb-edge) 18%, transparent);
+  opacity: 0;
+}
+
+/* 1：ぼんやりした球体 */
+.glass-orb-1::before {
+  filter: blur(12px);
+}
+
+/* 2：白い輪郭が出る */
+.glass-orb-2::before {
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+.glass-orb-2::after {
+  opacity: 1;
+}
+
+/* 3：くっきりする */
+.glass-orb-3::before {
+  opacity: 0.55;
+  filter: blur(0);
+}
+
+.glass-orb-3::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-orb,
+  .glass-orb::before,
+  .glass-orb::after {
+    transition: none;
+  }
+}
