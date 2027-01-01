@@ -10,7 +10,7 @@ class Api::QuizzesController < ApplicationController
   end
 
   def random
-    quiz = Quiz.order("RANDOM()").first!
+    quiz = Quiz.where.not(id: params[:exclude]).order("RANDOM()").first!
     render json: quiz_json(quiz)
   end
 
