@@ -28,6 +28,7 @@ function QuizPage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [hints, setHints] = useState<Hint[]>([]);
   const [notFound, setNotFound] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     async function loadQuiz() {
@@ -44,11 +45,14 @@ function QuizPage() {
   }, [params.id]);
 
   async function openHint() {
+    if (isLoading) return;
+    setIsLoading(true);
     const response = await fetch(
       `${API_URL}/api/quizzes/${params.id}/hints/${hints.length + 1}`,
     );
     const hint = await response.json();
     setHints([...hints, hint]);
+    setIsLoading(false);
   }
 
   if (notFound) {
