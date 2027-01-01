@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
+import Button from "../components/Button";
 import GlassOrb from "../components/GlassOrb";
 
 import "./AnswerPage.css";
@@ -67,6 +68,11 @@ function AnswerPage() {
             ))}
           </ul>
         </section>
+
+        <div className="quiz-actions">
+          <Button label="図鑑にしまう" variant="main" onClick={() => {}} />
+          <Button label="次のクイズへ" variant="sub" onClick={() => {}} />
+        </div>
       </div>
     </article>
   );
