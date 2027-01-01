@@ -1,9 +1,5 @@
 /* ガラス玉。.glass-orb-0〜3 は、開いたヒントの数。大きさは、置く側が --orb-size で決める */
 .glass-orb {
-  --orb-light: #ffbfdc;
-  --orb-main: #8ea6ff;
-  --orb-edge: #4259cf;
-
   position: absolute;
   z-index: -1;
   top: 50%;
@@ -14,6 +10,63 @@
   transition:
     width 0.7s cubic-bezier(0.3, 0, 0.2, 1),
     height 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* 基本の8色。クイズのIDを8で割った余りで選ぶ。公開したら、数・順番・色を変えない */
+/* ラベンダー */
+.glass-orb-color-0 {
+  --orb-light: #cbbcff;
+  --orb-main: #9fb2ff;
+  --orb-edge: #4c52c6;
+}
+
+/* アクア */
+.glass-orb-color-1 {
+  --orb-light: #9be8e4;
+  --orb-main: #7fb2ff;
+  --orb-edge: #2c66bd;
+}
+
+/* ミント */
+.glass-orb-color-2 {
+  --orb-light: #bff0c2;
+  --orb-main: #7fd6c0;
+  --orb-edge: #237f78;
+}
+
+/* ピーチ */
+.glass-orb-color-3 {
+  --orb-light: #ffd0a0;
+  --orb-main: #ffb09c;
+  --orb-edge: #bf6848;
+}
+
+/* レモン */
+.glass-orb-color-4 {
+  --orb-light: #ffe67c;
+  --orb-main: #ffdca6;
+  --orb-edge: #a9842c;
+}
+
+/* ライラック */
+.glass-orb-color-5 {
+  --orb-light: #eabcf6;
+  --orb-main: #c9a2f0;
+  --orb-edge: #8048b6;
+}
+
+/* オパール */
+.glass-orb-color-6 {
+  --orb-light: #ffbfdc;
+  --orb-main: #8ea6ff;
+  --orb-edge: #4259cf;
+}
+
+/* ローズ */
+.glass-orb-color-7 {
+  --orb-light: #ffb3ca;
+  --orb-main: #f591b1;
+  --orb-edge: #b6446c;
 }
 
 /* 中の光（::before）と、白い輪郭（::after） */

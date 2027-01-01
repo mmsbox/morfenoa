@@ -66,7 +66,7 @@ function QuizPage() {
         <h1 className="quiz-question">この2つのつながりは？</h1>
 
         <div className="quiz-subjects">
-          <GlassOrb stage={hints.length} />
+          <GlassOrb stage={hints.length} quizId={Number(params.id)} />
           {subjects.map((subject) => (
             <div className="quiz-subject" key={subject.name}>
               <p>{subject.name}</p>
