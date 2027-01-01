@@ -22,6 +22,8 @@ function AnswerPage() {
   const [sources, setSources] = useState<Source[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
 
+  const [notFound, setNotFound] = useState(false);
+
   const [explanation, setExplanation] = useState("");
 
   useEffect(() => {
@@ -29,6 +31,11 @@ function AnswerPage() {
       const response = await fetch(
         `${API_URL}/api/quizzes/${params.id}/answer`,
       );
+      if (!response.ok) {
+        setNotFound(true);
+        return;
+      }
+
       const answer = await response.json();
       setHeadline(answer.headline);
       setExplanation(answer.explanation);
@@ -41,6 +48,10 @@ function AnswerPage() {
 
     loadAnswer();
   }, [params.id]);
+
+  if (notFound) {
+    return <p>クイズが見つかりませんでした</p>;
+  }
 
   return (
     <article className="answer">
