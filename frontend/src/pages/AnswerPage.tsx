@@ -51,16 +51,20 @@ function AnswerPage() {
           </div>
         ))}
       </div>
-      <h1>{headline}</h1>
-      <p>{explanation}</p>
-      <h2>出典・参考資料</h2>
-      <ul>
-        {sources.map((source) => (
-          <li key={source.url}>
-            <a href={source.url}>{source.title}</a>
-          </li>
-        ))}
-      </ul>
+      <div className="answer-body">
+        <h1>{headline}</h1>
+        <p className="answer-explanation">{explanation}</p>
+        <section className="answer-sources">
+          <h2>出典・参考資料</h2>
+          <ul>
+            {sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url}>{source.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </article>
   );
 }
