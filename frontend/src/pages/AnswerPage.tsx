@@ -52,7 +52,10 @@ function AnswerPage() {
         ))}
       </div>
       <div className="answer-body">
-        <h1>{headline}</h1>
+        <div>
+          <p className="answer-found">Found it!</p>
+          <h1>{headline}</h1>
+        </div>
         <p className="answer-explanation">{explanation}</p>
         <section className="answer-sources">
           <h2>出典・参考資料</h2>
