@@ -11,10 +11,15 @@ type Source = {
   url: string;
 };
 
+type Subject = {
+  name: string;
+};
+
 function AnswerPage() {
   const params = useParams();
   const [headline, setHeadline] = useState("");
   const [sources, setSources] = useState<Source[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
 
   const [explanation, setExplanation] = useState("");
 
@@ -27,6 +32,10 @@ function AnswerPage() {
       setHeadline(answer.headline);
       setExplanation(answer.explanation);
       setSources(answer.sources);
+
+      const quizResponse = await fetch(`${API_URL}/api/quizzes/${params.id}`);
+      const quiz = await quizResponse.json();
+      setSubjects(quiz.subjects);
     }
 
     loadAnswer();
@@ -36,6 +45,11 @@ function AnswerPage() {
     <article className="answer">
       <div className="quiz-subjects">
         <GlassOrb stage={4} quizId={Number(params.id)} />
+        {subjects.map((subject) => (
+          <div className="quiz-subject" key={subject.name}>
+            <p>{subject.name}</p>
+          </div>
+        ))}
       </div>
       <h1>{headline}</h1>
       <p>{explanation}</p>
