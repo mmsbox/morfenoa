@@ -12,5 +12,6 @@ Rails.application.routes.draw do
 
       get :answer, on: :member
     end
+    resources :users, only: [ :create ]
   end
 end
